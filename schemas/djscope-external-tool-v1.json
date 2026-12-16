@@ -1,0 +1,701 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/Manifest"
+    },
+    {
+      "$ref": "#/definitions/HostMessage"
+    },
+    {
+      "$ref": "#/definitions/ToolMessage"
+    }
+  ],
+  "definitions": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "HostMessage": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "capabilities": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "locale": {
+              "type": "string"
+            },
+            "protocol_major": {
+              "format": "uint32",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "tool_id": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "hello"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "capabilities",
+            "locale",
+            "protocol_major",
+            "tool_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "activate"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pending_request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "type": {
+              "enum": [
+                "closing"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "locale": {
+              "type": "string"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "locale"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "locale",
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "$ref": "#/definitions/AssetRef"
+            },
+            "capture_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "metadata": true,
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "timestamp_us": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "captured"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "asset",
+            "capture_id",
+            "metadata",
+            "request_id",
+            "timestamp_us",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "capture_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "result_id": {
+              "type": "string"
+            },
+            "timestamp_us": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "applied"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "capture_id",
+            "request_id",
+            "result_id",
+            "timestamp_us",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "completed"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "error"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "LocalSource": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "image"
+              ],
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "video"
+              ],
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "position_us": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "position_us"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "LocaleOutcome": {
+      "enum": [
+        "applied",
+        "unsupported"
+      ],
+      "type": "string"
+    },
+    "LutOutput": {
+      "enum": [
+        "input_color",
+        "srgb",
+        "bt709",
+        "gamma22",
+        "bt1886",
+        "linear",
+        "pq",
+        "hlg",
+        "davinci_intermediate"
+      ],
+      "type": "string"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "app_version": {
+          "type": "string"
+        },
+        "capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "descriptions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "type": "object"
+        },
+        "protocol_major": {
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "publisher": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "actions",
+        "app_version",
+        "capabilities",
+        "entry",
+        "id",
+        "protocol_major"
+      ],
+      "type": "object"
+    },
+    "ToolMessage": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "capabilities": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "protocol_major": {
+              "format": "uint32",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "tool_id": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "ready"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "capabilities",
+            "protocol_major",
+            "tool_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "closing_ack"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "active_locale": {
+              "type": "string"
+            },
+            "outcome": {
+              "$ref": "#/definitions/LocaleOutcome"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "requested_locale": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "locale_result"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "active_locale",
+            "outcome",
+            "request_id",
+            "requested_locale",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "capture"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "capture_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "received"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "capture_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "asset": {
+              "$ref": "#/definitions/AssetRef"
+            },
+            "capture_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "output": {
+              "$ref": "#/definitions/LutOutput"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "apply"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "asset",
+            "capture_id",
+            "output",
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "capture_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "output": {
+              "$ref": "#/definitions/LutOutput"
+            },
+            "path": {
+              "type": "string"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "apply_file"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "capture_id",
+            "output",
+            "path",
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "output": {
+              "$ref": "#/definitions/LutOutput"
+            },
+            "path": {
+              "type": "string"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "source": {
+              "$ref": "#/definitions/LocalSource"
+            },
+            "type": {
+              "enum": [
+                "apply_external_source"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "output",
+            "path",
+            "request_id",
+            "source",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "open_video"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "request_id": {
+              "format": "uint64",
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "result_id": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "set_lut_enabled"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "enabled",
+            "request_id",
+            "result_id",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "title": "DJScope 1.0.0 public external tool protocol v1",
+  "x-djscope": {
+    "limits": {
+      "frameBytes": 268435456,
+      "lutBytes": 33554432,
+      "messageBytes": 65536
+    },
+    "manifestCapabilities": [
+      "frame.capture",
+      "scope.apply_lut",
+      "asset.received",
+      "ui.locale",
+      "session.closing",
+      "scope.apply_lut_file",
+      "scope.workspace"
+    ],
+    "optionalCapabilities": [
+      "ui.locale",
+      "session.closing",
+      "scope.apply_lut_file",
+      "scope.workspace"
+    ],
+    "protocolMajor": 1,
+    "workspaceVersion": "1.0.0"
+  }
+}

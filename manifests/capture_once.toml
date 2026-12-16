@@ -1,0 +1,18 @@
+id = "com.example.capture-once"
+app_version = "1.0.0"
+protocol_major = 1
+publisher = "DJScope SDK Demo"
+entry = "capture_once.exe"
+actions = ["open"]
+capabilities = ["frame.capture", "asset.received"]
+
+[labels]
+"zh-CN" = "取帧校验示例"
+"en-US" = "Frame receipt demo"
+"es-ES" = "Verificar fotograma"
+"ja-JP" = "フレーム検証デモ"
+"ko-KR" = "프레임 검증 예제"
+
+[descriptions]
+"zh-CN" = "校验当前帧并在临时目录写入 djscope-capture-once.json。"
+"en-US" = "Verify one frame and write djscope-capture-once.json in the temporary directory."

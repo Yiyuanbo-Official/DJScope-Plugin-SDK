@@ -1,0 +1,18 @@
+id = "com.example.identity-lut"
+app_version = "1.0.0"
+protocol_major = 1
+publisher = "DJScope SDK Demo"
+entry = "identity_lut.exe"
+actions = ["open"]
+capabilities = ["frame.capture", "asset.received", "scope.apply_lut"]
+
+[labels]
+"zh-CN" = "应用恒等 LUT 示例"
+"en-US" = "Apply identity LUT demo"
+"es-ES" = "Aplicar LUT de identidad"
+"ja-JP" = "恒等 LUT 適用デモ"
+"ko-KR" = "항등 LUT 적용 예제"
+
+[descriptions]
+"zh-CN" = "将恒等 LUT 应用到当前输入。请在测试素材上使用。"
+"en-US" = "Apply an identity LUT to the current input. Use with test footage."
